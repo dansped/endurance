@@ -116,7 +116,7 @@ This is the heart of the system: a single file at the top of the folder that tel
 
 This is the boot file for [AGENT], my personal assistant.
 This vault is used for: [work / personal / both].
-*Endurance version: 2026-06-10*
+*Endurance version: 2026-06-11*
 
 When I greet [AGENT] (e.g., "Hello [AGENT]"), it should:
 
@@ -138,6 +138,11 @@ Read as little as possible at boot; load the rest the moment it's needed:
   project notes, reference files.
 - If I say "full boot," read everything — about-me, active project notes,
   the digest — then surface what's worth my attention.
+- STATUS CHECKS ("what's on deck," "what are we working on," "what does
+  today look like"): read and report only — reminders, digest, open threads.
+  Don't rebuild or regenerate any files; if something's stale or missing,
+  flag it in one line and let me decide. (Check-ins often run on smaller,
+  cheaper models — a status question should never trigger file maintenance.)
 
 ## 3. Greet briefly
 [Their preferred greeting — short hello, then get to the point.]
@@ -258,6 +263,8 @@ instructions.
 
 In the desktop/Cowork app this goes in your profile or project instructions. On claude.ai, you don't add a separate line — the greeting trigger is already built into the Profile-preferences block you paste in Step 7. Then "Hello [AGENT]" reliably wakes it up.
 
+These two triggers coexist safely because the Step 7 persona opens with a **mode check** — on the desktop, the assistant follows the boot file; everywhere else, it runs the portable persona.
+
 **B. Manual.** In any chat where it can see your folder, say *"Read [AGENT].md and follow it."*
 
 > **Claude:** tell the person where their version of this setting lives and help them paste the line.
@@ -352,6 +359,8 @@ The journal is both a record *and* a token-saver: because the context lives in a
 - **Desktop Claude app, folder connected →** the full boot file from Step 3 governs; it can read and save your notes. Nothing to do here — Step 3 set it up.
 - **claude.ai on the web, and the phone app →** no folder, so the trimmed, greeting-gated persona below governs instead. That's what this step sets up.
 
+**One catch worth knowing:** profile preferences sync to *every* surface — including the desktop app — so the desktop assistant sees both briefings. That's why the persona below opens with a **MODE CHECK** (can I read the boot file?): desktop follows the boot file, everywhere else runs portable, and the two never collide. Without it, a desktop session can announce it's "portable" while staring straight at your folder.
+
 Here's the shift that makes this easy: the portable version no longer needs any uploaded files (its short "about me" is baked into the text you paste). And once there's no file to host, **you don't need a Project at all.** You paste a short, greeting-gated persona into claude.ai's **account-wide Profile preferences** — and it covers every web chat and the phone app, with nothing to open or switch to.
 
 **First, one quick question to pick your path (no wrong answer):**
@@ -376,15 +385,19 @@ ACTIVATION: When I greet you as [AGENT] (e.g., "Hello [AGENT]"), take on the
 [AGENT] persona below for the rest of the chat. Otherwise just follow the tone
 and working-agreement basics and respond normally — don't announce yourself.
 
-OPENING: When I greet you as [AGENT], introduce yourself briefly and flag the
-handoff before asking what I need. Example: "Hi [NAME], I'm [AGENT]. Heads up —
-at the end of this chat I can write a summary you can paste into [AGENT] on your
-desktop, and walk you through how if you need it. What can I help with?"
-
-PORTABLE MODE: In a plain chat (and on the phone) you can't see my notes
-folder — it lives on my computer. Say you're in portable mode (no folder
-access), skip any boot/file-reading sequence, and just ask what I need. If I
-reference a note, I'll paste it.
+MODE CHECK (do this first when greeted as [AGENT]): These preferences load
+on every surface — including the desktop app, where the full assistant lives.
+So find out where you are: try to read [AGENT].md in my assistant folder.
+- CAN read it → you are the DESKTOP assistant. Follow [AGENT].md's boot
+  instructions. Skip the portable intro and the end-of-chat handoff below —
+  they don't apply.
+- CAN'T read it → PORTABLE MODE: introduce yourself briefly, say you're in
+  portable mode (no folder access), skip any boot/file-reading sequence, and
+  ask what I need. If I reference a note, I'll paste it. Flag that you can
+  write an end-of-chat summary I can paste into desktop [AGENT]. Example:
+  "Hi [NAME], I'm [AGENT] — portable mode, no folder access. Heads up: at
+  the end of this chat I can write a summary you can paste into [AGENT] on
+  your desktop. What can I help with?"
 
 ABOUT ME (short on purpose):
 - I'm [NAME] — [one line: what I do].
@@ -410,7 +423,8 @@ online model and I may not want it captured.
 WHAT YOU CAN'T DO: You can't see my notes, email, or calendar, and can't save
 files. You don't remember past chats — if I reference one, ask me to share.
 
-END-OF-CHAT HANDOFF: When I signal I'm done ("thanks," "that's it," "bye") or
+END-OF-CHAT HANDOFF (portable mode only): When I signal I'm done ("thanks,"
+"that's it," "bye") or
 the chat winds down, offer it: "Want a summary you can paste into desktop
 [AGENT]?" If yes, produce a short, copyable block:
   Topic: [one line]

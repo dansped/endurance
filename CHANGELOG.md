@@ -2,6 +2,12 @@
 
 All notable changes to the Endurance wizards.
 
+## 2026-06-11
+
+- **Claude wizard — mode check (fixes a live identity bug):** profile preferences sync to *every* surface, including the desktop app — so the desktop assistant received both the boot trigger and the portable persona, and could announce itself as "portable" while staring at the connected folder. The Step 7 persona now opens with a **MODE CHECK** (try to read the boot file: can → desktop, follow boot; can't → portable), and the end-of-chat handoff is scoped to portable mode only. Step 4 and Step 7 explain why the two triggers coexist safely.
+- **Claude wizard — status-check rule (boot template §2):** check-in questions ("what's on deck," "what are we working on") are read-and-report only — never rebuild or regenerate files; flag stale ones in one line. Keeps quick check-ins on smaller models from kicking off file maintenance.
+- ChatGPT and monday.com wizards: unchanged this pass (mode-check port pending).
+
 ## 2026-06-10
 
 - **Token & memory practices, all guides** (learned from a live vault overhaul):

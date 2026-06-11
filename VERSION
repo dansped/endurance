@@ -1,2 +1,2 @@
-2026-06-10
-Token & memory practices: lazy boot, rolling journal digest, rules-only manual, findability/pruning habits (all wizards + master guide)
+2026-06-11
+Mode check: portable persona now detects desktop vs. portable by trying to read the boot file; handoff scoped to portable; status-check rule (read-and-report only) added to the boot template (Claude wizard)
